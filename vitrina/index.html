@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="6.8.1">
+<meta name="app-version" content="6.8.2">
 <meta name="theme-color" content="#111315">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob: about:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -94,7 +94,7 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
 <!-- ΕΠΕΞΕΡΓΑΣΙΑ -->
 <section class="view" id="v-edit">
   <details class="sec" name="sec" data-sec="ident"><summary><span class="ic">🏷</span><span class="tt"><b>Ταυτότητα</b><small id="sum-ident"></small></span><span class="nd" hidden></span><span class="st" id="st-ident"></span></summary><div class="body">
-    <div class="f"><label for="s-name">🏢 Όνομα επιχείρησης</label><input id="s-name" maxlength="60"></div>
+    <div class="f"><label for="s-name">🏢 Όνομα επιχείρησης</label><input id="s-name" maxlength="60" placeholder="π.χ. Παπαδόπουλος Κατασκευές"></div>
     <div class="f"><label for="s-subtitle">🔧 Τι κάνεις</label><input id="s-subtitle" maxlength="60" placeholder="π.χ. Μεταλλικές κατασκευές"></div>
     <div class="f"><label>🖼 Λογότυπο <i class="nf" data-new="ident"></i></label>
       <div class="row"><span class="logo-prev" id="logoPrev"></span><label class="btn s">Επιλογή<input type="file" accept="image/*" hidden id="s-logo"></label><button class="btn s d" id="s-logo-del">Αφαίρεση</button></div>
@@ -102,9 +102,9 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
   </div></details>
 
   <details class="sec" name="sec" data-sec="texts"><summary><span class="ic">✍</span><span class="tt"><b>Κείμενα αρχικής</b><small id="sum-texts"></small></span><span class="nd" hidden></span><span class="st" id="st-texts"></span></summary><div class="body">
-    <div class="f"><label for="s-eyebrow">🏷 Μικρή ετικέτα</label><input id="s-eyebrow" maxlength="80"></div>
-    <div class="f"><label for="s-title">📣 Κεντρικός τίτλος</label><input id="s-title" maxlength="90"></div>
-    <div class="f"><label for="s-intro">📝 Περιγραφή</label><textarea id="s-intro" maxlength="400"></textarea></div>
+    <div class="f"><label for="s-eyebrow">🏷 Μικρή ετικέτα</label><input id="s-eyebrow" maxlength="80" placeholder="π.χ. Σχεδιασμός · Κατασκευή · Τοποθέτηση"></div>
+    <div class="f"><label for="s-title">📣 Κεντρικός τίτλος</label><input id="s-title" maxlength="90" placeholder="π.χ. Ποιοτική δουλειά με συνέπεια."></div>
+    <div class="f"><label for="s-intro">📝 Περιγραφή</label><textarea id="s-intro" maxlength="400" placeholder="Λίγα λόγια για το τι κάνεις και για ποιους."></textarea></div>
     <div class="f"><label for="s-cta">👆 Κουμπί προσφοράς</label><input id="s-cta" maxlength="30"></div>
     <div class="f"><label for="s-badges">✅ Σήματα εμπιστοσύνης (ένα ανά γραμμή, έως 4) <i class="nf" data-new="texts"></i></label><textarea id="s-badges" rows="3" placeholder="Δωρεάν αυτοψία&#10;Εγγύηση εργασιών&#10;20 χρόνια εμπειρία"></textarea></div>
   </div></details>
@@ -123,14 +123,14 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
     <div class="f"><label for="s-phone">☎ Τηλέφωνο</label><input id="s-phone" inputmode="tel" maxlength="20" placeholder="+30 69…"></div>
     <div class="f"><label for="s-chat">💬 Viber / WhatsApp</label><input id="s-chat" inputmode="tel" maxlength="20" placeholder="αν είναι άλλος αριθμός"></div>
     <div class="f"><label for="s-email">✉ Email</label><input id="s-email" inputmode="email" maxlength="80"></div>
-    <div class="f"><label for="s-area">📍 Περιοχή εξυπηρέτησης</label><input id="s-area" maxlength="80"><span class="hint">Μόνο περιοχή — όχι διεύθυνση.</span></div>
+    <div class="f"><label for="s-area">📍 Περιοχή εξυπηρέτησης</label><input id="s-area" maxlength="80" placeholder="π.χ. Αθήνα και Αττική"><span class="hint">Μόνο περιοχή — όχι διεύθυνση.</span></div>
     <div class="f"><label for="s-hours">🕐 Ωράριο <i class="nf" data-new="contact"></i></label><input id="s-hours" maxlength="80" placeholder="π.χ. Δευ–Παρ 8:00–17:00, Σάβ 8:00–13:00"></div>
     <div class="f"><label for="s-fb">📘 Facebook <i class="nf" data-new="contact"></i></label><input id="s-fb" inputmode="url" maxlength="200" placeholder="https://www.facebook.com/…"></div>
     <div class="f"><label for="s-ig">📸 Instagram <i class="nf" data-new="contact"></i></label><input id="s-ig" inputmode="url" maxlength="200" placeholder="https://www.instagram.com/…"></div>
   </div></details>
 
   <details class="sec" name="sec" data-sec="services"><summary><span class="ic">🛠</span><span class="tt"><b>Εργασίες</b><small id="sum-services"></small></span><span class="nd" hidden></span><span class="st" id="st-services"></span></summary><div class="body">
-    <div class="f"><label for="s-services">📋 Μία ανά γραμμή (έως 24)</label><textarea id="s-services" rows="6"></textarea></div>
+    <div class="f"><label for="s-services">📋 Μία ανά γραμμή (έως 24)</label><textarea id="s-services" rows="6" placeholder="π.χ.&#10;Κάγκελα&#10;Πόρτες &amp; πύλες&#10;Σκάλες"></textarea></div>
     <div class="f"><label>🖼 Φωτογραφία σε κάθε κατηγορία</label><div id="svc-pics"></div><span class="hint">Χωρίς δική της, παίρνει τη φωτογραφία του πρώτου έργου της κατηγορίας. Με το «↳ μέσα σε» μια κατηγορία γίνεται υποκατηγορία άλλης: δεν πιάνει χώρο στη σελίδα και ανοίγει όταν πατήσει κάποιος την κύρια.</span>
       <div class="row"><label class="hint" for="s-sd">🌓 Σκίαση</label><input id="s-sd" type="range" min="0" max="100" style="flex:1"></div></div>
   </div></details>
@@ -243,7 +243,7 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
 
 <script>
 "use strict";
-const APP_VERSION = "6.8.1";
+const APP_VERSION = "6.8.2";
 const $ = id => document.getElementById(id);
 $("ver").textContent = "έκδοση " + APP_VERSION;
 
@@ -277,13 +277,13 @@ const phKeys = () => tx("photos", "readonly", s => s.getAllKeys());
 const DEFAULT_SERVICES = ["Κάγκελα & κιγκλιδώματα","Πόρτες & πύλες","Μεταλλικές σκάλες","Στέγαστρα & πέργκολες","Μεταλλικοί σκελετοί","Ειδικές κατασκευές"];
 function defaultState() {
   return { v: 1, settings: {
-    name: "GlenMetal", subtitle: "Μεταλλικές κατασκευές", eyebrow: "Σχεδιασμός · Κατασκευή · Τοποθέτηση",
-    title: "Μεταλλικές κατασκευές με ακρίβεια.", intro: "Σχεδιάζουμε και κατασκευάζουμε μεταλλικές λύσεις για κατοικίες και επαγγελματικούς χώρους.",
-    cta: "Ζήτα προσφορά", accent: "#e5a33b", hero: null, services: DEFAULT_SERVICES.slice(),
-    phone: "", chat: "", email: "", area: "Αθήνα και Αττική", hours: "", fb: "", ig: "",
+    name: "", subtitle: "", eyebrow: "",
+    title: "", intro: "",
+    cta: "Ζήτα προσφορά", accent: "#e5a33b", hero: null, services: [],
+    phone: "", chat: "", email: "", area: "", hours: "", fb: "", ig: "",
     features: { reviews: false, faq: false, en: false, offers: false }, reviews: [], faq: [], offers: [], offersBlink: true, svcParent: {},
     en: { subtitle: "", eyebrow: "", title: "", intro: "", cta: "", area: "", hours: "", services: [], badges: [] },
-    logo: null, theme: "dark", badges: ["Κατασκευές κατά παραγγελία", "Προσεγμένη τοποθέτηση"],
+    logo: null, theme: "dark", badges: [],
     company: { legal: "", afm: "", gemi: "", addr: "" } },
     projects: [], lastBackup: 0, lastChange: 0, seen: {} };
 }
