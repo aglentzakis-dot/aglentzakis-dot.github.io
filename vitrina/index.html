@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="6.8.2">
+<meta name="app-version" content="6.9.0">
 <meta name="theme-color" content="#111315">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob: about:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -107,6 +107,10 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
     <div class="f"><label for="s-intro">📝 Περιγραφή</label><textarea id="s-intro" maxlength="400" placeholder="Λίγα λόγια για το τι κάνεις και για ποιους."></textarea></div>
     <div class="f"><label for="s-cta">👆 Κουμπί προσφοράς</label><input id="s-cta" maxlength="30"></div>
     <div class="f"><label for="s-badges">✅ Σήματα εμπιστοσύνης (ένα ανά γραμμή, έως 4) <i class="nf" data-new="texts"></i></label><textarea id="s-badges" rows="3" placeholder="Δωρεάν αυτοψία&#10;Εγγύηση εργασιών&#10;20 χρόνια εμπειρία"></textarea></div>
+    <p class="hint"><b>🔗 Όταν στέλνεις τον σύνδεσμο (Viber, WhatsApp, Facebook)</b> <i class="nf" data-new="texts"></i><br>Φαίνεται η μεγάλη φωτογραφία της αρχικής, με τον τίτλο και την περιγραφή που γράφεις εδώ. Χρειάζεται η διεύθυνση της σελίδας.</p>
+    <div class="f"><label for="s-siteUrl">🌐 Διεύθυνση της σελίδας</label><input id="s-siteUrl" maxlength="120" inputmode="url" placeholder="https://to-onoma-sou.gr"></div>
+    <div class="f"><label for="s-ogTitle">🔗 Τίτλος στην προεπισκόπηση</label><input id="s-ogTitle" maxlength="70" placeholder="Αν μείνει κενό: το όνομα της επιχείρησης"></div>
+    <div class="f"><label for="s-ogDesc">🔗 Περιγραφή στην προεπισκόπηση</label><textarea id="s-ogDesc" maxlength="200" rows="2" placeholder="Αν μείνει κενό: η περιγραφή της αρχικής"></textarea></div>
   </div></details>
 
   <details class="sec" name="sec" data-sec="look"><summary><span class="ic">🎨</span><span class="tt"><b>Εμφάνιση</b><small id="sum-look"></small></span><span class="nd" hidden></span><span class="st" id="st-look"></span></summary><div class="body">
@@ -181,6 +185,8 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
     <div class="f"><label for="en-hours">🕐 Ωράριο (EN)</label><input id="en-hours" maxlength="80"></div>
     <div class="f"><label for="en-services">🛠 Εργασίες (EN) — με την ίδια σειρά, μία ανά γραμμή</label><textarea id="en-services" rows="6"></textarea></div>
     <div class="f"><label for="en-badges">✅ Σήματα εμπιστοσύνης (EN)</label><textarea id="en-badges" rows="3"></textarea></div>
+    <div class="f"><label for="en-ogTitle">🔗 Τίτλος στην προεπισκόπηση (EN)</label><input id="en-ogTitle" maxlength="70"></div>
+    <div class="f"><label for="en-ogDesc">🔗 Περιγραφή στην προεπισκόπηση (EN)</label><textarea id="en-ogDesc" maxlength="200" rows="2"></textarea></div>
   </div></details>
 
   <details class="sec" name="sec" data-sec="projects" open><summary><span class="ic">🖼</span><span class="tt"><b>Έργα</b><small id="sum-projects"></small></span><span class="nd" hidden></span><span class="st" id="st-projects"></span></summary><div class="body">
@@ -243,7 +249,7 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
 
 <script>
 "use strict";
-const APP_VERSION = "6.8.2";
+const APP_VERSION = "6.9.0";
 const $ = id => document.getElementById(id);
 $("ver").textContent = "έκδοση " + APP_VERSION;
 
@@ -280,9 +286,10 @@ function defaultState() {
     name: "", subtitle: "", eyebrow: "",
     title: "", intro: "",
     cta: "Ζήτα προσφορά", accent: "#e5a33b", hero: null, services: [],
+    siteUrl: "", ogTitle: "", ogDesc: "", ogImg: null,
     phone: "", chat: "", email: "", area: "", hours: "", fb: "", ig: "",
     features: { reviews: false, faq: false, en: false, offers: false }, reviews: [], faq: [], offers: [], offersBlink: true, svcParent: {},
-    en: { subtitle: "", eyebrow: "", title: "", intro: "", cta: "", area: "", hours: "", services: [], badges: [] },
+    en: { subtitle: "", eyebrow: "", title: "", intro: "", cta: "", area: "", hours: "", ogTitle: "", ogDesc: "", services: [], badges: [] },
     logo: null, theme: "dark", badges: [],
     company: { legal: "", afm: "", gemi: "", addr: "" } },
     projects: [], lastBackup: 0, lastChange: 0, seen: {} };
@@ -334,7 +341,7 @@ async function photoURL(id) {
 }
 function forgetURL(id) { if (urlCache.has(id)) { URL.revokeObjectURL(urlCache.get(id)); urlCache.delete(id); } }
 function usedPhotoIds() {
-  const set = new Set(); if (S.settings.hero) set.add(S.settings.hero); if (S.settings.logo) set.add(S.settings.logo);
+  const set = new Set(); if (S.settings.hero) set.add(S.settings.hero); if (S.settings.logo) set.add(S.settings.logo); if (S.settings.ogImg) set.add(S.settings.ogImg);
   for (const v of Object.values(S.settings.svcImg || {})) if (v) set.add(v);
   for (const p of S.projects) { p.photos.forEach(x => set.add(x)); if (p.before) set.add(p.before); if (p.after) set.add(p.after); }
   return set;
@@ -596,7 +603,13 @@ function siteHTML(url, mode, lang = "el") {
   const csp = mode === "export" ? `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">` : "";
   const alt = (mode === "export" && st.features.en) ? `<link rel="alternate" hreflang="el" href="index.html"><link rel="alternate" hreflang="en" href="en.html">` : "";
   const autoEn = mode === "export" && st.features.en && !en ? ` data-en="en.html"` : "";
-  return `<!doctype html><html lang="${en ? "en" : "el"}"${autoEn}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${csp}<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="${esc(tx("intro").slice(0, 160))}"><meta name="generator" content="Βιτρίνα GlenApps ${APP_VERSION}">${alt}<title>${esc(st.name)}${tx("subtitle") ? " | " + esc(tx("subtitle")) : ""}</title>${css}<style>:root{--accent:${cleanColor(st.accent)}}</style></head><body class="${st.theme === "light" ? "light" : ""}">
+  // Προεπισκόπηση συνδέσμου (Viber, WhatsApp, Facebook): χρειάζεται πλήρη διεύθυνση, μόνο https.
+  const base = (() => { const m = /^https:\/\/([a-z0-9.-]+\.[a-z]{2,})(\/[A-Za-z0-9._~\/-]*)?$/i.exec(String(st.siteUrl || "").trim()); return m ? "https://" + m[1].toLowerCase() + (m[2] || "").replace(/\/+$/, "") : ""; })();
+  const ogPic = (st.ogImg && url(st.ogImg)) ? st.ogImg : (st.hero && url(st.hero) ? st.hero : null);
+  const ogTitle = (tx("ogTitle") || "").trim() || (st.name + (tx("subtitle") ? " | " + tx("subtitle") : ""));
+  const ogDesc = ((tx("ogDesc") || "").trim() || tx("intro")).slice(0, 200);
+  const og = mode === "export" && base ? `<meta property="og:type" content="website"><meta property="og:url" content="${esc(base + "/" + (en ? "en.html" : ""))}"><meta property="og:site_name" content="${esc(st.name)}"><meta property="og:title" content="${esc(ogTitle)}"><meta property="og:description" content="${esc(ogDesc)}"><meta property="og:locale" content="${en ? "en_US" : "el_GR"}">${ogPic ? `<meta property="og:image" content="${esc(base + "/" + url(ogPic))}"><meta property="og:image:alt" content="${esc(st.name)}"><meta name="twitter:card" content="summary_large_image">` : ""}` : "";
+  return `<!doctype html><html lang="${en ? "en" : "el"}"${autoEn}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${csp}<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="${esc(tx("intro").slice(0, 160))}"><meta name="generator" content="Βιτρίνα GlenApps ${APP_VERSION}">${og}${alt}<title>${esc(st.name)}${tx("subtitle") ? " | " + esc(tx("subtitle")) : ""}</title>${css}<style>:root{--accent:${cleanColor(st.accent)}}</style></head><body class="${st.theme === "light" ? "light" : ""}">
 <header class="topbar"><div class="wrap"><a class="brand" href="#"><div class="mark${st.logo && url(st.logo) ? " img" : ""}">${logo}</div><div><b>${esc(st.name)}</b><small>${esc(tx("subtitle"))}</small></div></a><nav class="nav"><a href="#ergasies">${L.nav[0]}</a><a href="#erga">${L.nav[1]}</a><a href="#epikoinonia">${L.nav[2]}</a></nav><div class="tr">${langSw}${topBtn}</div></div></header>
 <main><section class="hero"${heroBg}><div class="wrap"><div class="in"><div class="eyebrow">${esc(tx("eyebrow"))}</div><h1>${esc(tx("title"))}</h1><p>${esc(tx("intro"))}</p><div class="acts"><a class="btn big glow" href="#epikoinonia">${esc(cta)} →</a>${callBtn}${viber}</div>${badges}</div></div></section>
 ${services ? `<section id="ergasies"><div class="wrap"><div class="head"><div class="eyebrow">${L.whatEy}</div><h2>${L.whatH}</h2></div><div class="cats">${services}</div>${subsHtml}</div></section>` : ""}
@@ -635,7 +648,7 @@ async function refreshPreview() {
 }
 
 /* ================= Επεξεργασία ================= */
-const FIELDS = { "s-name": "name", "s-subtitle": "subtitle", "s-eyebrow": "eyebrow", "s-title": "title", "s-intro": "intro", "s-cta": "cta", "s-accent": "accent", "s-phone": "phone", "s-chat": "chat", "s-email": "email", "s-area": "area", "s-hours": "hours", "s-fb": "fb", "s-ig": "ig" };
+const FIELDS = { "s-name": "name", "s-subtitle": "subtitle", "s-eyebrow": "eyebrow", "s-title": "title", "s-intro": "intro", "s-cta": "cta", "s-accent": "accent", "s-phone": "phone", "s-chat": "chat", "s-email": "email", "s-area": "area", "s-hours": "hours", "s-fb": "fb", "s-ig": "ig", "s-siteUrl": "siteUrl", "s-ogTitle": "ogTitle", "s-ogDesc": "ogDesc" };
 const CFIELDS = { "c-legal": "legal", "c-afm": "afm", "c-gemi": "gemi", "c-addr": "addr" };
 function fillSettings() {
   for (const [id, k] of Object.entries(FIELDS)) $(id).value = S.settings[k] || "";
@@ -706,7 +719,7 @@ $("s-logo-del").onclick = async () => { S.settings.logo = null; changed(); await
 $("s-name").addEventListener("input", renderLogo);
 
 /* Επιπλέον λειτουργίες */
-const EN_KEYS = ["subtitle", "eyebrow", "title", "intro", "cta", "area", "hours"];
+const EN_KEYS = ["subtitle", "eyebrow", "title", "intro", "cta", "area", "hours", "ogTitle", "ogDesc"];
 function applyFeatures() {
   const F = S.settings.features;
   document.querySelector('.sec[data-sec="reviews"]').hidden = !F.reviews;
