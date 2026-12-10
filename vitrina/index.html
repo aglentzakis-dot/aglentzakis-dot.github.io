@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="7.0.0">
+<meta name="app-version" content="7.1.0">
 <meta name="theme-color" content="#111315">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob: about:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -265,7 +265,7 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
 
 <script>
 "use strict";
-const APP_VERSION = "7.0.0";
+const APP_VERSION = "7.1.0";
 const $ = id => document.getElementById(id);
 $("ver").textContent = "έκδοση " + APP_VERSION;
 
@@ -553,6 +553,7 @@ const T = {
 /* ——— Ενότητες σελίδας (7.0): σειρά, απόκρυψη και δικές σου ενότητες με διάταξη.
    Αποθηκεύονται ΜΟΝΟ ρυθμίσεις και κείμενο — ποτέ κώδικας. Ό,τι δεν αναγνωρίζεται πετιέται. ——— */
 const BLOCK_KINDS = ["hero", "services", "projects", "reviews", "faq", "contact"];
+const BLOCK_NAMES = { hero: "Κορυφή", services: "Εργασίες", projects: "Έργα", reviews: "Κριτικές", faq: "Συχνές ερωτήσεις", contact: "Επικοινωνία", custom: "Δική σου ενότητα" };
 const BLOCK_W = { "1/4": 3, "1/3": 4, "1/2": 6, "2/3": 8, "1": 12 };
 const BLOCK_LAYOUTS = { one: ["1"], two: ["1/2", "1/2"], pt: ["1/2", "1/2"], three: ["1/3", "1/3", "1/3"] };
 function blockId(x) { return String(x ?? "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24); }
@@ -590,6 +591,8 @@ function normBlocks(st) {
 function siteHTML(url, mode, lang = "el") {
   const st = S.settings, c = st.company || {}, en = lang === "en" && st.features.en, L = T[en ? "en" : "el"];
   const tx = k => (en && (st.en[k] || "").trim()) ? st.en[k] : (st[k] || "");
+  // Επεξεργασία πάνω στη σελίδα (μόνο μέσα στην εφαρμογή· ΠΟΤΕ στη δημοσιευμένη σελίδα).
+  const E = mode === "edit", ek = (k, ph) => E ? ` data-ed="${en ? "en" : "s"}:${k}"${ph ? ` data-ph="${esc(ph)}"` : ""}` : "";
   const svcEn = (s, i) => (en && (st.en.services || [])[i]) ? st.en.services[i] : s;
   const catTx = cat => { const i = (st.services || []).indexOf(cat); return i >= 0 ? svcEn(cat, i) : cat; };
   const cta = tx("cta") || L.cta;
@@ -667,26 +670,34 @@ function siteHTML(url, mode, lang = "el") {
   const ogDesc = ((tx("ogDesc") || "").trim() || tx("intro")).slice(0, 200);
   const og = mode === "export" && base ? `<meta property="og:type" content="website"><meta property="og:url" content="${esc(base + "/" + (en ? "en.html" : ""))}"><meta property="og:site_name" content="${esc(st.name)}"><meta property="og:title" content="${esc(ogTitle)}"><meta property="og:description" content="${esc(ogDesc)}"><meta property="og:locale" content="${en ? "en_US" : "el_GR"}">${ogPic ? `<meta property="og:image" content="${esc(base + "/" + url(ogPic))}"><meta property="og:image:alt" content="${esc(st.name)}"><meta name="twitter:card" content="summary_large_image">` : ""}` : "";
   const customHTML = b => {
-    let any = false;
-    const cells = b.cells.map(c => {
-      const img = c.img && url(c.img) ? `<img src="${esc(url(c.img))}" alt="" loading="lazy">` : "";
-      const ln = c.lines.map(l => { const t = (en && l.t_en.trim()) ? l.t_en : l.t; if (!t.trim()) return "";
-        return `<p class="gxl s${l.s}${l.b ? " b" : ""}${l.a !== "l" ? " a" + l.a : ""}"${l.c ? ` style="color:${l.c}"` : ""}>${esc(t)}</p>`; }).join("");
+    let any = E;
+    const cells = b.cells.map((c, ci) => {
+      const img = c.img && url(c.img) ? `<img src="${esc(url(c.img))}" alt="" loading="lazy"${E ? ` data-img="${esc(b.id)}:${ci}"` : ""}>`
+        : (E && b.layout === "pt" && ci === 0 ? `<div class="gxim" data-img="${esc(b.id)}:${ci}">📷</div>` : "");
+      let ln = c.lines.map((l, li) => { const t = (en && l.t_en.trim()) ? l.t_en : l.t; if (!t.trim() && !E) return "";
+        return `<p class="gxl s${l.s}${l.b ? " b" : ""}${l.a !== "l" ? " a" + l.a : ""}"${l.c ? ` style="color:${l.c}"` : ""}${E ? ` data-ed="l:${esc(b.id)}:${ci}:${li}" data-c="${l.c}" data-ph="…"` : ""}>${esc(t)}</p>`; }).join("");
+      if (E && !c.lines.length) ln = `<p class="gxl s1" data-ed="l:${esc(b.id)}:${ci}:0" data-c="" data-ph="✍ Γράψε εδώ"></p>`;
       if (img || ln) any = true;
       return `<div class="gxc" style="--w:${BLOCK_W[c.w]}">${img}${ln}</div>`; }).join("");
     return any ? `<section class="gxb ly-${b.layout}" id="e-${esc(b.id)}"><div class="wrap"><div class="gxg">${cells}</div></div></section>` : "";
   };
   const builtIn = {
-    hero: () => `<section class="hero"${heroBg}><div class="wrap"><div class="in"><div class="eyebrow">${esc(tx("eyebrow"))}</div><h1>${esc(tx("title"))}</h1><p>${esc(tx("intro"))}</p><div class="acts"><a class="btn big glow" href="#epikoinonia">${esc(cta)} →</a>${callBtn}${viber}</div>${badges}</div></div></section>`,
+    hero: () => `<section class="hero"${heroBg}><div class="wrap"><div class="in"><div class="eyebrow"${ek("eyebrow", "Μικρή ετικέτα")}>${esc(tx("eyebrow"))}</div><h1${ek("title", "Κεντρικός τίτλος")}>${esc(tx("title"))}</h1><p${ek("intro", "Περιγραφή")}>${esc(tx("intro"))}</p><div class="acts"><a class="btn big glow" href="#epikoinonia">${esc(cta)} →</a>${callBtn}${viber}</div>${badges}</div></div></section>`,
     services: () => services ? `<section id="ergasies"><div class="wrap"><div class="head"><div class="eyebrow">${L.whatEy}</div><h2>${L.whatH}</h2></div><div class="cats">${services}</div>${subsHtml}</div></section>` : "",
     projects: () => projects ? `<section class="projects" id="erga"><div class="wrap"><div class="head"><div class="eyebrow">${L.worksEy}</div><h2>${L.worksH}</h2></div><div class="tiles one">${tiles}</div>${shown.length > 1 ? `<button type="button" class="btn allp" data-cat="*" data-h="${esc(L.worksH)}">${L.worksAll.replace("{n}", shown.length)} ›</button>` : ""}<div class="arx" hidden>${projects}</div></div></section>` : "",
     reviews: () => revs ? `<section id="kritikes"><div class="wrap"><div class="head"><div class="eyebrow">${L.revEy}</div><h2>${L.revH}</h2></div><div class="revs">${revs}</div><p class="revnote">${L.revNote}</p></div></section>` : "",
     faq: () => faqs ? `<section id="erotiseis" class="faqs"><div class="wrap"><div class="head"><div class="eyebrow">${L.faqEy}</div><h2>${L.faqH}</h2></div>${faqs}</div></section>` : "",
-    contact: () => `<section id="epikoinonia"><div class="wrap"><div class="head"><div class="eyebrow">${lbl("conEy", L.conEy)}</div><h2>${lbl("conH", L.conH)}</h2></div><div class="contact"><div class="box"><h3>${lbl("conBox", esc(cta))}</h3><p>${lbl("conP", L.conP)}</p><div class="acts">${callBtn}${viber}${wa}${mailBtn}</div>${social ? `<div class="acts">${social}</div>` : ""}</div><div class="box"><h3>${L.area}</h3><p>${esc(tx("area") || L.areaDef)}</p>${tx("hours") ? `<h3>${L.hours}</h3><p>${esc(tx("hours"))}</p>` : ""}</div></div></div></section>`,
+    contact: () => `<section id="epikoinonia"><div class="wrap"><div class="head"><div class="eyebrow"${ek("conEy")}>${lbl("conEy", L.conEy)}</div><h2${ek("conH")}>${lbl("conH", L.conH)}</h2></div><div class="contact"><div class="box"><h3${ek("conBox")}>${lbl("conBox", esc(cta))}</h3><p${ek("conP")}>${lbl("conP", L.conP)}</p><div class="acts">${callBtn}${viber}${wa}${mailBtn}</div>${social ? `<div class="acts">${social}</div>` : ""}</div><div class="box"><h3>${L.area}</h3><p>${esc(tx("area") || L.areaDef)}</p>${tx("hours") ? `<h3>${L.hours}</h3><p>${esc(tx("hours"))}</p>` : ""}</div></div></div></section>`,
   };
-  const pageBody = normBlocks(st).filter(b => !b.off).map(b => b.k === "custom" ? customHTML(b) : builtIn[b.k]()).join("\n");
+  const pageBody = normBlocks(st).map(b => {
+    if (!E) return b.off ? "" : (b.k === "custom" ? customHTML(b) : builtIn[b.k]());
+    const tag = ` data-blk="${esc(b.id)}" data-k="${b.k}"`, strip = t => `<section class="gxoff"${tag}${b.off ? " data-off" : ""}><div class="wrap">${t}</div></section>`;
+    if (b.off) return strip("🙈 " + BLOCK_NAMES[b.k] + " — κρυμμένη");
+    const h = b.k === "custom" ? customHTML(b) : builtIn[b.k]();
+    return h ? h.replace("<section", "<section" + tag) : strip(BLOCK_NAMES[b.k] + " — χωρίς περιεχόμενο ακόμη");
+  }).join("\n");
   return `<!doctype html><html lang="${en ? "en" : "el"}"${autoEn}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${csp}<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="${esc(tx("intro").slice(0, 160))}"><meta name="generator" content="Βιτρίνα GlenApps ${APP_VERSION}">${og}${alt}<title>${esc(st.name)}${tx("subtitle") ? " | " + esc(tx("subtitle")) : ""}</title>${css}<style>:root{--accent:${cleanColor(st.accent)}}</style></head><body class="${st.theme === "light" ? "light" : ""}">
-<header class="topbar"><div class="wrap"><a class="brand" href="#"><div class="mark${st.logo && url(st.logo) ? " img" : ""}">${logo}</div><div><b>${esc(st.name)}</b><small>${esc(tx("subtitle"))}</small></div></a><nav class="nav"><a href="#ergasies">${L.nav[0]}</a><a href="#erga">${L.nav[1]}</a><a href="#epikoinonia">${L.nav[2]}</a></nav><div class="tr">${langSw}${topBtn}</div></div></header>
+<header class="topbar"><div class="wrap"><a class="brand" href="#"><div class="mark${st.logo && url(st.logo) ? " img" : ""}">${logo}</div><div><b${E ? ` data-ed="s:name" data-ph="Όνομα"` : ""}>${esc(st.name)}</b><small${ek("subtitle", "Τι κάνεις")}>${esc(tx("subtitle"))}</small></div></a><nav class="nav"><a href="#ergasies">${L.nav[0]}</a><a href="#erga">${L.nav[1]}</a><a href="#epikoinonia">${L.nav[2]}</a></nav><div class="tr">${langSw}${topBtn}</div></div></header>
 <main>${pageBody}</main>
 <footer><div class="wrap">© <span id="yr"></span> ${esc(st.name)}${legalLine ? "<br>" + legalLine : ""}<br><a href="${privacyHref}">${L.privacy}</a></div></footer>
 <div class="md" id="md" role="dialog" aria-modal="true"><div class="mdin"><button type="button" class="mdx" id="mdx" aria-label="${L.close}">×</button><div id="mdc"></div></div></div>${offers.length ? `<div class="offs-src" hidden><div class="offs">${offCards}</div><p class="offvat">${L.offVat}</p></div>` : ""}
