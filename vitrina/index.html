@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="7.2.0">
+<meta name="app-version" content="7.2.1">
 <meta name="theme-color" content="#111315">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob: about:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -265,7 +265,7 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
 
 <script>
 "use strict";
-const APP_VERSION = "7.2.0";
+const APP_VERSION = "7.2.1";
 const $ = id => document.getElementById(id);
 $("ver").textContent = "έκδοση " + APP_VERSION;
 
@@ -491,6 +491,7 @@ body.light .rev,body.light .faq{background:#fff}
 .mdin h3{margin:4px 50px 16px}.mdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .mdi{display:flex;flex-direction:column;gap:8px;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;color:var(--text);font:inherit;text-align:left}
 .mdi img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.mdi span{padding:0 10px 10px;font-weight:700}
+.mdi{position:relative}.mdi .mdn{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);color:#fff;font-style:normal;font-size:14px;font-weight:800;padding:4px 10px;border-radius:999px}.mdi .mdgo2{display:block;margin-top:6px;color:var(--accent);font-size:14px;font-weight:800}.mdi:active{transform:scale(.98)}
 .mdin article.proj{margin-top:46px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .tiles.one{grid-template-columns:1fr;max-width:760px}.tiles.one .tile{aspect-ratio:16/9}
@@ -524,8 +525,8 @@ var md=document.getElementById("md"),mc=document.getElementById("mdc"),lista=nul
 function mdOpen(n,piso){mc.innerHTML="";if(piso){var k=document.createElement("button");k.type="button";k.className="mdb";k.setAttribute("aria-label",document.documentElement.lang==="en"?"Back":"Πίσω");k.textContent="‹";k.addEventListener("click",function(){lista=piso;mdOpen(piso)});mc.appendChild(k)}mc.appendChild(n);md.classList.add("on");md.scrollTop=0}
 function mdClose(){md.classList.remove("on");mc.innerHTML="";lista=null}
 document.addEventListener("click",function(e){var of=e.target.closest("[data-offers]");if(of){var src=document.querySelector(".offs-src");if(src){var w0=document.createElement("div"),h0=document.createElement("h3");h0.textContent=of.getAttribute("data-h")||"";w0.appendChild(h0);w0.insertAdjacentHTML("beforeend",src.innerHTML);lista=null;mdOpen(w0)}return}if(e.target.closest(".mdgo")){mdClose();return}var c=e.target.closest(".cat.go,.allp");if(c){var cat=c.getAttribute("data-cat"),prev=c.closest("#md")?lista:null,w=document.createElement("div"),h=document.createElement("h3"),g=document.createElement("div");h.textContent=c.getAttribute("data-h")||c.querySelector("h3").textContent;g.className="mdg";
-document.querySelectorAll("main article.proj").forEach(function(a,i){if(cat!=="*"&&a.getAttribute("data-cat")!==cat)return;var b=document.createElement("button");b.type="button";b.className="mdi";b.setAttribute("data-pi",i);var im=a.querySelector(".ba > img, .main img, .thumb img");if(im){var x=document.createElement("img");x.src=im.getAttribute("src");x.alt="";x.loading="lazy";b.appendChild(x)}var t=document.createElement("span");t.textContent=a.getAttribute("data-t")||"";b.appendChild(t);g.appendChild(b)});
-w.appendChild(h);if(c.hasAttribute("data-sub")){var sg=document.createElement("div");sg.className="cats mdcats";document.querySelectorAll(".subs").forEach(function(x){if(x.getAttribute("data-for")===cat)sg.innerHTML=x.innerHTML});w.appendChild(sg)}if(g.children.length)w.appendChild(g);lista=w;mdOpen(w,prev);return}
+document.querySelectorAll("main article.proj").forEach(function(a,i){if(cat!=="*"&&a.getAttribute("data-cat")!==cat)return;var b=document.createElement("button");b.type="button";b.className="mdi";b.setAttribute("data-pi",i);var im=a.querySelector(".ba > img, .main img, .thumb img");if(im){var x=document.createElement("img");x.src=im.getAttribute("src");x.alt="";x.loading="lazy";b.appendChild(x)}var nf=a.querySelectorAll(".main img,.thumb img").length+(a.querySelector(".ba")?2:0);if(nf>1){var q=document.createElement("em");q.className="mdn";q.textContent="📷 "+nf;b.appendChild(q)}var t=document.createElement("span");t.textContent=a.getAttribute("data-t")||"";var gg=document.createElement("small");gg.className="mdgo2";gg.textContent=document.documentElement.lang==="en"?"See the project ›":"Δες το έργο ›";t.appendChild(gg);b.appendChild(t);g.appendChild(b)});
+w.appendChild(h);if(c.hasAttribute("data-sub")){var sg=document.createElement("div");sg.className="cats mdcats";document.querySelectorAll(".subs").forEach(function(x){if(x.getAttribute("data-for")===cat)sg.innerHTML=x.innerHTML});w.appendChild(sg)}if(g.children.length===1&&!c.hasAttribute("data-sub")){var a1=document.querySelectorAll("main article.proj")[+g.firstChild.getAttribute("data-pi")];if(a1){var w1=document.createElement("div");w1.appendChild(h);w1.appendChild(a1.cloneNode(true));lista=null;mdOpen(w1,prev);return}}if(g.children.length)w.appendChild(g);lista=w;mdOpen(w,prev);return}
 var p=e.target.closest("[data-pi]");if(p){var a=document.querySelectorAll("main article.proj")[+p.getAttribute("data-pi")];if(a)mdOpen(a.cloneNode(true),p.closest(".mdg")?lista:null);return}
 if(md.classList.contains("on")&&(e.target===md||e.target.closest("#mdx")))mdClose()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!document.getElementById("lb").classList.contains("on"))mdClose()});
