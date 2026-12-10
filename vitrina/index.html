@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="7.2.1">
+<meta name="app-version" content="7.3.0">
 <meta name="theme-color" content="#111315">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob: about:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -137,6 +137,21 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
     <div class="f"><input id="s-viberLbl" maxlength="30" placeholder="Viber"></div>
     <div class="f"><input id="s-waLbl" maxlength="30" placeholder="WhatsApp"></div>
     <div class="f"><input id="s-mailLbl" maxlength="30" placeholder="✉ Email"></div>
+    <div class="f"><label for="s-navSvc">🏷 Ονόματα ενοτήτων — άφησέ τα κενά για τα προεπιλεγμένα</label></div>
+    <div class="f"><input id="s-navSvc" maxlength="60" placeholder="Εργασίες" aria-label="Μενού: εργασίες" title="Μενού: εργασίες"></div>
+    <div class="f"><input id="s-navPrj" maxlength="60" placeholder="Έργα" aria-label="Μενού: έργα" title="Μενού: έργα"></div>
+    <div class="f"><input id="s-navCon" maxlength="60" placeholder="Επικοινωνία" aria-label="Μενού: επικοινωνία" title="Μενού: επικοινωνία"></div>
+    <div class="f"><input id="s-svcEy" maxlength="60" placeholder="Τι κάνουμε" aria-label="Εργασίες: ετικέτα" title="Εργασίες: ετικέτα"></div>
+    <div class="f"><input id="s-svcH" maxlength="60" placeholder="Εργασίες" aria-label="Εργασίες: τίτλος" title="Εργασίες: τίτλος"></div>
+    <div class="f"><input id="s-prjEy" maxlength="60" placeholder="Δουλειές μας" aria-label="Έργα: ετικέτα" title="Έργα: ετικέτα"></div>
+    <div class="f"><input id="s-prjH" maxlength="60" placeholder="Τα έργα μας" aria-label="Έργα: τίτλος" title="Έργα: τίτλος"></div>
+    <div class="f"><input id="s-prjAll" maxlength="60" placeholder="Όλα τα έργα μας ({n})" aria-label="Κουμπί όλων ({n} = πλήθος)" title="Κουμπί όλων ({n} = πλήθος)"></div>
+    <div class="f"><input id="s-prj1" maxlength="60" placeholder="{n} έργο" aria-label="Μετρητής για 1 ({n})" title="Μετρητής για 1 ({n})"></div>
+    <div class="f"><input id="s-prjN" maxlength="60" placeholder="{n} έργα" aria-label="Μετρητής για πολλά ({n})" title="Μετρητής για πολλά ({n})"></div>
+    <div class="f"><input id="s-revEy" maxlength="60" placeholder="Κριτικές" aria-label="Κριτικές: ετικέτα" title="Κριτικές: ετικέτα"></div>
+    <div class="f"><input id="s-revH" maxlength="60" placeholder="Τι λένε οι πελάτες" aria-label="Κριτικές: τίτλος" title="Κριτικές: τίτλος"></div>
+    <div class="f"><input id="s-faqEy" maxlength="60" placeholder="Ερωτήσεις" aria-label="Ερωτήσεις: ετικέτα" title="Ερωτήσεις: ετικέτα"></div>
+    <div class="f"><input id="s-faqH" maxlength="60" placeholder="Συχνές ερωτήσεις" aria-label="Ερωτήσεις: τίτλος" title="Ερωτήσεις: τίτλος"></div>
     <div class="f"><label for="s-fb">📘 Facebook <i class="nf" data-new="contact"></i></label><input id="s-fb" inputmode="url" maxlength="200" placeholder="https://www.facebook.com/…"></div>
     <div class="f"><label for="s-ig">📸 Instagram <i class="nf" data-new="contact"></i></label><input id="s-ig" inputmode="url" maxlength="200" placeholder="https://www.instagram.com/…"></div>
   </div></details>
@@ -199,6 +214,20 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
     <div class="f"><input id="en-viberLbl" maxlength="30" placeholder="Viber"></div>
     <div class="f"><input id="en-waLbl" maxlength="30" placeholder="WhatsApp"></div>
     <div class="f"><input id="en-mailLbl" maxlength="30" placeholder="✉ Email"></div>
+    <div class="f"><input id="en-navSvc" maxlength="60" placeholder="Services" aria-label="Μενού: εργασίες (EN)" title="Μενού: εργασίες (EN)"></div>
+    <div class="f"><input id="en-navPrj" maxlength="60" placeholder="Projects" aria-label="Μενού: έργα (EN)" title="Μενού: έργα (EN)"></div>
+    <div class="f"><input id="en-navCon" maxlength="60" placeholder="Contact" aria-label="Μενού: επικοινωνία (EN)" title="Μενού: επικοινωνία (EN)"></div>
+    <div class="f"><input id="en-svcEy" maxlength="60" placeholder="What we do" aria-label="Εργασίες: ετικέτα (EN)" title="Εργασίες: ετικέτα (EN)"></div>
+    <div class="f"><input id="en-svcH" maxlength="60" placeholder="Services" aria-label="Εργασίες: τίτλος (EN)" title="Εργασίες: τίτλος (EN)"></div>
+    <div class="f"><input id="en-prjEy" maxlength="60" placeholder="Our work" aria-label="Έργα: ετικέτα (EN)" title="Έργα: ετικέτα (EN)"></div>
+    <div class="f"><input id="en-prjH" maxlength="60" placeholder="Our projects" aria-label="Έργα: τίτλος (EN)" title="Έργα: τίτλος (EN)"></div>
+    <div class="f"><input id="en-prjAll" maxlength="60" placeholder="All our projects ({n})" aria-label="Κουμπί όλων ({n} = πλήθος) (EN)" title="Κουμπί όλων ({n} = πλήθος) (EN)"></div>
+    <div class="f"><input id="en-prj1" maxlength="60" placeholder="{n} project" aria-label="Μετρητής για 1 ({n}) (EN)" title="Μετρητής για 1 ({n}) (EN)"></div>
+    <div class="f"><input id="en-prjN" maxlength="60" placeholder="{n} projects" aria-label="Μετρητής για πολλά ({n}) (EN)" title="Μετρητής για πολλά ({n}) (EN)"></div>
+    <div class="f"><input id="en-revEy" maxlength="60" placeholder="Reviews" aria-label="Κριτικές: ετικέτα (EN)" title="Κριτικές: ετικέτα (EN)"></div>
+    <div class="f"><input id="en-revH" maxlength="60" placeholder="What our customers say" aria-label="Κριτικές: τίτλος (EN)" title="Κριτικές: τίτλος (EN)"></div>
+    <div class="f"><input id="en-faqEy" maxlength="60" placeholder="Questions" aria-label="Ερωτήσεις: ετικέτα (EN)" title="Ερωτήσεις: ετικέτα (EN)"></div>
+    <div class="f"><input id="en-faqH" maxlength="60" placeholder="Frequently asked questions" aria-label="Ερωτήσεις: τίτλος (EN)" title="Ερωτήσεις: τίτλος (EN)"></div>
     <div class="f"><label for="en-services">🛠 Εργασίες (EN) — με την ίδια σειρά, μία ανά γραμμή</label><textarea id="en-services" rows="6"></textarea></div>
     <div class="f"><label for="en-badges">✅ Σήματα εμπιστοσύνης (EN)</label><textarea id="en-badges" rows="3"></textarea></div>
     <div class="f"><label for="en-ogTitle">🔗 Τίτλος στην προεπισκόπηση (EN)</label><input id="en-ogTitle" maxlength="70"></div>
@@ -265,7 +294,7 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
 
 <script>
 "use strict";
-const APP_VERSION = "7.2.1";
+const APP_VERSION = "7.3.0";
 const $ = id => document.getElementById(id);
 $("ver").textContent = "έκδοση " + APP_VERSION;
 
@@ -304,9 +333,10 @@ function defaultState() {
     cta: "Ζήτα προσφορά", accent: "#e5a33b", hero: null, services: [],
     siteUrl: "", ogTitle: "", ogDesc: "", ogImg: null,
     conEy: "", conH: "", conBox: "", conP: "", callLbl: "", viberLbl: "", waLbl: "", mailLbl: "", blocks: [],
+    svcEy: "", svcH: "", prjEy: "", prjH: "", prjAll: "", prj1: "", prjN: "", revEy: "", revH: "", faqEy: "", faqH: "", navSvc: "", navPrj: "", navCon: "",
     phone: "", chat: "", email: "", area: "", hours: "", fb: "", ig: "",
     features: { reviews: false, faq: false, en: false, offers: false }, reviews: [], faq: [], offers: [], offersBlink: true, svcParent: {},
-    en: { subtitle: "", eyebrow: "", title: "", intro: "", cta: "", area: "", hours: "", ogTitle: "", ogDesc: "", conEy: "", conH: "", conBox: "", conP: "", callLbl: "", viberLbl: "", waLbl: "", mailLbl: "", services: [], badges: [] },
+    en: { subtitle: "", eyebrow: "", title: "", intro: "", cta: "", area: "", hours: "", ogTitle: "", ogDesc: "", conEy: "", conH: "", conBox: "", conP: "", callLbl: "", viberLbl: "", waLbl: "", mailLbl: "", svcEy: "", svcH: "", prjEy: "", prjH: "", prjAll: "", prj1: "", prjN: "", revEy: "", revH: "", faqEy: "", faqH: "", navSvc: "", navPrj: "", navCon: "", services: [], badges: [] },
     logo: null, theme: "dark", badges: [],
     company: { legal: "", afm: "", gemi: "", addr: "" } },
     projects: [], lastBackup: 0, lastChange: 0, seen: {} };
@@ -619,7 +649,7 @@ function siteHTML(url, mode, lang = "el") {
   const svcPic = s => { const id = (st.svcImg || {})[s]; if (id && url(id)) return url(id); const p = projOf(s).find(cover); if (p) return url(cover(p)); for (const k of kids(s)) { const u = svcPic(k); if (u) return u; } return ""; };
   const svcSty = s => { const u = svcPic(s); return u ? ` style="background-image:url('${esc(u)}');--cdim:${(pc(st.svcDim, 55) / 100).toFixed(2)}"` : ""; };
   const catBtn = (s, num) => { const ks = kids(s), n = projOf(s).length + ks.reduce((a, k) => a + projOf(k).length, 0), sty = svcSty(s), ph = sty ? " ph" : "";
-    const cnt = ks.length ? `<small class="cn">${L.subN.replace("{n}", ks.length)}${n ? " · " + (n === 1 ? L.proj1 : L.projN).replace("{n}", n) : ""} ›</small>` : (n ? `<small class="cn">${(n === 1 ? L.proj1 : L.projN).replace("{n}", n)} ›</small>` : "");
+    const cnt = ks.length ? `<small class="cn">${L.subN.replace("{n}", ks.length)}${n ? " · " + (n === 1 ? lbl("prj1", L.proj1) : lbl("prjN", L.projN)).replace("{n}", n) : ""} ›</small>` : (n ? `<small class="cn">${(n === 1 ? lbl("prj1", L.proj1) : lbl("prjN", L.projN)).replace("{n}", n)} ›</small>` : "");
     const inner = `<span class="n">${String(num).padStart(2, "0")}</span><h3>${esc(svcEn(s, svcList.indexOf(s)))}</h3>${cnt}`;
     return (n || ks.length) ? `<button type="button" class="cat go${ph}" data-cat="${esc(s)}"${ks.length ? " data-sub" : ""}${sty}>${inner}</button>` : `<div class="cat${ph}"${sty}>${inner}</div>`; };
   const services = svcList.filter(x => !par[x]).map((x, i) => catBtn(x, i + 1)).join("");
@@ -687,10 +717,10 @@ function siteHTML(url, mode, lang = "el") {
   };
   const builtIn = {
     hero: () => `<section class="hero"${heroBg}><div class="wrap"><div class="in"><div class="eyebrow"${ek("eyebrow", "Μικρή ετικέτα")}>${esc(tx("eyebrow"))}</div><h1${ek("title", "Κεντρικός τίτλος")}>${esc(tx("title"))}</h1><p${ek("intro", "Περιγραφή")}>${esc(tx("intro"))}</p><div class="acts"><a class="btn big glow" href="#epikoinonia">${esc(cta)} →</a>${callBtn}${viber}</div>${badges}</div></div></section>`,
-    services: () => services ? `<section id="ergasies"><div class="wrap"><div class="head"><div class="eyebrow">${L.whatEy}</div><h2>${L.whatH}</h2></div><div class="cats">${services}</div>${subsHtml}</div></section>` : "",
-    projects: () => projects ? `<section class="projects" id="erga"><div class="wrap"><div class="head"><div class="eyebrow">${L.worksEy}</div><h2>${L.worksH}</h2></div><div class="tiles one">${tiles}</div>${shown.length > 1 ? `<button type="button" class="btn allp" data-cat="*" data-h="${esc(L.worksH)}">${L.worksAll.replace("{n}", shown.length)} ›</button>` : ""}<div class="arx" hidden>${projects}</div></div></section>` : "",
-    reviews: () => revs ? `<section id="kritikes"><div class="wrap"><div class="head"><div class="eyebrow">${L.revEy}</div><h2>${L.revH}</h2></div><div class="revs">${revs}</div><p class="revnote">${L.revNote}</p></div></section>` : "",
-    faq: () => faqs ? `<section id="erotiseis" class="faqs"><div class="wrap"><div class="head"><div class="eyebrow">${L.faqEy}</div><h2>${L.faqH}</h2></div>${faqs}</div></section>` : "",
+    services: () => services ? `<section id="ergasies"><div class="wrap"><div class="head"><div class="eyebrow"${ek("svcEy")}>${lbl("svcEy", L.whatEy)}</div><h2${ek("svcH")}>${lbl("svcH", L.whatH)}</h2></div><div class="cats">${services}</div>${subsHtml}</div></section>` : "",
+    projects: () => projects ? `<section class="projects" id="erga"><div class="wrap"><div class="head"><div class="eyebrow"${ek("prjEy")}>${lbl("prjEy", L.worksEy)}</div><h2${ek("prjH")}>${lbl("prjH", L.worksH)}</h2></div><div class="tiles one">${tiles}</div>${shown.length > 1 ? `<button type="button" class="btn allp" data-cat="*" data-h="${lbl("prjH", esc(L.worksH))}">${lbl("prjAll", L.worksAll).replace("{n}", shown.length)} ›</button>` : ""}<div class="arx" hidden>${projects}</div></div></section>` : "",
+    reviews: () => revs ? `<section id="kritikes"><div class="wrap"><div class="head"><div class="eyebrow"${ek("revEy")}>${lbl("revEy", L.revEy)}</div><h2${ek("revH")}>${lbl("revH", L.revH)}</h2></div><div class="revs">${revs}</div><p class="revnote">${L.revNote}</p></div></section>` : "",
+    faq: () => faqs ? `<section id="erotiseis" class="faqs"><div class="wrap"><div class="head"><div class="eyebrow"${ek("faqEy")}>${lbl("faqEy", L.faqEy)}</div><h2${ek("faqH")}>${lbl("faqH", L.faqH)}</h2></div>${faqs}</div></section>` : "",
     contact: () => `<section id="epikoinonia"><div class="wrap"><div class="head"><div class="eyebrow"${ek("conEy")}>${lbl("conEy", L.conEy)}</div><h2${ek("conH")}>${lbl("conH", L.conH)}</h2></div><div class="contact"><div class="box"><h3${ek("conBox")}>${lbl("conBox", esc(cta))}</h3><p${ek("conP")}>${lbl("conP", L.conP)}</p><div class="acts">${callBtn}${viber}${wa}${mailBtn}</div>${social ? `<div class="acts">${social}</div>` : ""}</div><div class="box"><h3>${L.area}</h3><p>${esc(tx("area") || L.areaDef)}</p>${tx("hours") ? `<h3>${L.hours}</h3><p>${esc(tx("hours"))}</p>` : ""}</div></div></div></section>`,
   };
   const pageBody = normBlocks(st).map(b => {
@@ -701,7 +731,7 @@ function siteHTML(url, mode, lang = "el") {
     return h ? h.replace("<section", "<section" + tag) : strip(BLOCK_NAMES[b.k] + " — χωρίς περιεχόμενο ακόμη");
   }).join("\n");
   return `<!doctype html><html lang="${en ? "en" : "el"}"${autoEn}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${csp}<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="${esc(tx("intro").slice(0, 160))}"><meta name="generator" content="Βιτρίνα GlenApps ${APP_VERSION}">${og}${alt}<title>${esc(st.name)}${tx("subtitle") ? " | " + esc(tx("subtitle")) : ""}</title>${css}<style>:root{--accent:${cleanColor(st.accent)}}</style></head><body class="${st.theme === "light" ? "light" : ""}">
-<header class="topbar"><div class="wrap"><a class="brand" href="#"><div class="mark${st.logo && url(st.logo) ? " img" : ""}">${logo}</div><div><b${E ? ` data-ed="s:name" data-ph="Όνομα"` : ""}>${esc(st.name)}</b><small${ek("subtitle", "Τι κάνεις")}>${esc(tx("subtitle"))}</small></div></a><nav class="nav"><a href="#ergasies">${L.nav[0]}</a><a href="#erga">${L.nav[1]}</a><a href="#epikoinonia">${L.nav[2]}</a></nav><div class="tr">${langSw}${topBtn}</div></div></header>
+<header class="topbar"><div class="wrap"><a class="brand" href="#"><div class="mark${st.logo && url(st.logo) ? " img" : ""}">${logo}</div><div><b${E ? ` data-ed="s:name" data-ph="Όνομα"` : ""}>${esc(st.name)}</b><small${ek("subtitle", "Τι κάνεις")}>${esc(tx("subtitle"))}</small></div></a><nav class="nav"><a href="#ergasies">${lbl("navSvc", L.nav[0])}</a><a href="#erga">${lbl("navPrj", L.nav[1])}</a><a href="#epikoinonia">${lbl("navCon", L.nav[2])}</a></nav><div class="tr">${langSw}${topBtn}</div></div></header>
 <main>${pageBody}</main>
 <footer><div class="wrap">© <span id="yr"></span> ${esc(st.name)}${legalLine ? "<br>" + legalLine : ""}<br><a href="${privacyHref}">${L.privacy}</a></div></footer>
 <div class="md" id="md" role="dialog" aria-modal="true"><div class="mdin"><button type="button" class="mdx" id="mdx" aria-label="${L.close}">×</button><div id="mdc"></div></div></div>${offers.length ? `<div class="offs-src" hidden><div class="offs">${offCards}</div><p class="offvat">${L.offVat}</p></div>` : ""}
@@ -734,7 +764,7 @@ async function refreshPreview() {
 }
 
 /* ================= Επεξεργασία ================= */
-const FIELDS = { "s-conEy": "conEy", "s-conH": "conH", "s-conBox": "conBox", "s-conP": "conP", "s-callLbl": "callLbl", "s-viberLbl": "viberLbl", "s-waLbl": "waLbl", "s-mailLbl": "mailLbl", "s-name": "name", "s-subtitle": "subtitle", "s-eyebrow": "eyebrow", "s-title": "title", "s-intro": "intro", "s-cta": "cta", "s-accent": "accent", "s-phone": "phone", "s-chat": "chat", "s-email": "email", "s-area": "area", "s-hours": "hours", "s-fb": "fb", "s-ig": "ig", "s-siteUrl": "siteUrl", "s-ogTitle": "ogTitle", "s-ogDesc": "ogDesc" };
+const FIELDS = { "s-navSvc": "navSvc", "s-navPrj": "navPrj", "s-navCon": "navCon", "s-svcEy": "svcEy", "s-svcH": "svcH", "s-prjEy": "prjEy", "s-prjH": "prjH", "s-prjAll": "prjAll", "s-prj1": "prj1", "s-prjN": "prjN", "s-revEy": "revEy", "s-revH": "revH", "s-faqEy": "faqEy", "s-faqH": "faqH", "s-conEy": "conEy", "s-conH": "conH", "s-conBox": "conBox", "s-conP": "conP", "s-callLbl": "callLbl", "s-viberLbl": "viberLbl", "s-waLbl": "waLbl", "s-mailLbl": "mailLbl", "s-name": "name", "s-subtitle": "subtitle", "s-eyebrow": "eyebrow", "s-title": "title", "s-intro": "intro", "s-cta": "cta", "s-accent": "accent", "s-phone": "phone", "s-chat": "chat", "s-email": "email", "s-area": "area", "s-hours": "hours", "s-fb": "fb", "s-ig": "ig", "s-siteUrl": "siteUrl", "s-ogTitle": "ogTitle", "s-ogDesc": "ogDesc" };
 const CFIELDS = { "c-legal": "legal", "c-afm": "afm", "c-gemi": "gemi", "c-addr": "addr" };
 function fillSettings() {
   for (const [id, k] of Object.entries(FIELDS)) $(id).value = S.settings[k] || "";
@@ -805,7 +835,7 @@ $("s-logo-del").onclick = async () => { S.settings.logo = null; changed(); await
 $("s-name").addEventListener("input", renderLogo);
 
 /* Επιπλέον λειτουργίες */
-const EN_KEYS = ["subtitle", "eyebrow", "title", "intro", "cta", "area", "hours", "ogTitle", "ogDesc", "conEy", "conH", "conBox", "conP", "callLbl", "viberLbl", "waLbl", "mailLbl"];
+const EN_KEYS = ["subtitle", "eyebrow", "title", "intro", "cta", "area", "hours", "ogTitle", "ogDesc", "conEy", "conH", "conBox", "conP", "callLbl", "viberLbl", "waLbl", "mailLbl", "navSvc", "navPrj", "navCon", "svcEy", "svcH", "prjEy", "prjH", "prjAll", "prj1", "prjN", "revEy", "revH", "faqEy", "faqH"];
 function applyFeatures() {
   const F = S.settings.features;
   document.querySelector('.sec[data-sec="reviews"]').hidden = !F.reviews;
