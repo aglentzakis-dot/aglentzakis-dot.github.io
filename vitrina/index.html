@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="6.9.0">
+<meta name="app-version" content="7.0.0">
 <meta name="theme-color" content="#111315">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob: about:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -129,6 +129,14 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
     <div class="f"><label for="s-email">✉ Email</label><input id="s-email" inputmode="email" maxlength="80"></div>
     <div class="f"><label for="s-area">📍 Περιοχή εξυπηρέτησης</label><input id="s-area" maxlength="80" placeholder="π.χ. Αθήνα και Αττική"><span class="hint">Μόνο περιοχή — όχι διεύθυνση.</span></div>
     <div class="f"><label for="s-hours">🕐 Ωράριο <i class="nf" data-new="contact"></i></label><input id="s-hours" maxlength="80" placeholder="π.χ. Δευ–Παρ 8:00–17:00, Σάβ 8:00–13:00"></div>
+    <div class="f"><label for="s-conEy">✏️ Κείμενα της ενότητας επικοινωνίας <i class="nf" data-new="contact"></i></label><input id="s-conEy" maxlength="40" placeholder="ΕΠΙΚΟΙΝΩΝΙΑ"><span class="hint">Άφησέ τα κενά για τα προεπιλεγμένα.</span></div>
+    <div class="f"><input id="s-conH" maxlength="90" placeholder="Ας μιλήσουμε για το έργο σου."></div>
+    <div class="f"><input id="s-conBox" maxlength="40" placeholder="Ζήτα προσφορά"></div>
+    <div class="f"><textarea id="s-conP" maxlength="300" placeholder="Πες μας τι χρειάζεσαι και θα σου απαντήσουμε…"></textarea></div>
+    <div class="f"><label for="s-callLbl">🔘 Ονόματα κουμπιών</label><input id="s-callLbl" maxlength="30" placeholder="☎ Κάλεσέ με"></div>
+    <div class="f"><input id="s-viberLbl" maxlength="30" placeholder="Viber"></div>
+    <div class="f"><input id="s-waLbl" maxlength="30" placeholder="WhatsApp"></div>
+    <div class="f"><input id="s-mailLbl" maxlength="30" placeholder="✉ Email"></div>
     <div class="f"><label for="s-fb">📘 Facebook <i class="nf" data-new="contact"></i></label><input id="s-fb" inputmode="url" maxlength="200" placeholder="https://www.facebook.com/…"></div>
     <div class="f"><label for="s-ig">📸 Instagram <i class="nf" data-new="contact"></i></label><input id="s-ig" inputmode="url" maxlength="200" placeholder="https://www.instagram.com/…"></div>
   </div></details>
@@ -183,6 +191,14 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
     <div class="f"><label for="en-cta">👆 Κουμπί προσφοράς (EN)</label><input id="en-cta" maxlength="30" placeholder="Get a quote"></div>
     <div class="f"><label for="en-area">📍 Περιοχή (EN)</label><input id="en-area" maxlength="80"></div>
     <div class="f"><label for="en-hours">🕐 Ωράριο (EN)</label><input id="en-hours" maxlength="80"></div>
+    <div class="f"><label for="en-conEy">✏️ Κείμενα επικοινωνίας (EN)</label><input id="en-conEy" maxlength="40" placeholder="Contact"></div>
+    <div class="f"><input id="en-conH" maxlength="90" placeholder="Let's talk about your project."></div>
+    <div class="f"><input id="en-conBox" maxlength="40" placeholder="Get a quote"></div>
+    <div class="f"><textarea id="en-conP" maxlength="300" placeholder="Tell us what you need…"></textarea></div>
+    <div class="f"><label for="en-callLbl">🔘 Κουμπιά (EN)</label><input id="en-callLbl" maxlength="30" placeholder="☎ Call me"></div>
+    <div class="f"><input id="en-viberLbl" maxlength="30" placeholder="Viber"></div>
+    <div class="f"><input id="en-waLbl" maxlength="30" placeholder="WhatsApp"></div>
+    <div class="f"><input id="en-mailLbl" maxlength="30" placeholder="✉ Email"></div>
     <div class="f"><label for="en-services">🛠 Εργασίες (EN) — με την ίδια σειρά, μία ανά γραμμή</label><textarea id="en-services" rows="6"></textarea></div>
     <div class="f"><label for="en-badges">✅ Σήματα εμπιστοσύνης (EN)</label><textarea id="en-badges" rows="3"></textarea></div>
     <div class="f"><label for="en-ogTitle">🔗 Τίτλος στην προεπισκόπηση (EN)</label><input id="en-ogTitle" maxlength="70"></div>
@@ -249,7 +265,7 @@ i.nf{display:none;width:8px;height:8px;border-radius:50%;background:#ffd400;vert
 
 <script>
 "use strict";
-const APP_VERSION = "6.9.0";
+const APP_VERSION = "7.0.0";
 const $ = id => document.getElementById(id);
 $("ver").textContent = "έκδοση " + APP_VERSION;
 
@@ -287,9 +303,10 @@ function defaultState() {
     title: "", intro: "",
     cta: "Ζήτα προσφορά", accent: "#e5a33b", hero: null, services: [],
     siteUrl: "", ogTitle: "", ogDesc: "", ogImg: null,
+    conEy: "", conH: "", conBox: "", conP: "", callLbl: "", viberLbl: "", waLbl: "", mailLbl: "", blocks: [],
     phone: "", chat: "", email: "", area: "", hours: "", fb: "", ig: "",
     features: { reviews: false, faq: false, en: false, offers: false }, reviews: [], faq: [], offers: [], offersBlink: true, svcParent: {},
-    en: { subtitle: "", eyebrow: "", title: "", intro: "", cta: "", area: "", hours: "", ogTitle: "", ogDesc: "", services: [], badges: [] },
+    en: { subtitle: "", eyebrow: "", title: "", intro: "", cta: "", area: "", hours: "", ogTitle: "", ogDesc: "", conEy: "", conH: "", conBox: "", conP: "", callLbl: "", viberLbl: "", waLbl: "", mailLbl: "", services: [], badges: [] },
     logo: null, theme: "dark", badges: [],
     company: { legal: "", afm: "", gemi: "", addr: "" } },
     projects: [], lastBackup: 0, lastChange: 0, seen: {} };
@@ -343,6 +360,7 @@ function forgetURL(id) { if (urlCache.has(id)) { URL.revokeObjectURL(urlCache.ge
 function usedPhotoIds() {
   const set = new Set(); if (S.settings.hero) set.add(S.settings.hero); if (S.settings.logo) set.add(S.settings.logo); if (S.settings.ogImg) set.add(S.settings.ogImg);
   for (const v of Object.values(S.settings.svcImg || {})) if (v) set.add(v);
+  for (const b of normBlocks(S.settings)) if (b.k === "custom") for (const c of b.cells) if (c.img) set.add(c.img);
   for (const p of S.projects) { p.photos.forEach(x => set.add(x)); if (p.before) set.add(p.before); if (p.after) set.add(p.after); }
   return set;
 }
@@ -390,7 +408,8 @@ async function blurPhoto(id) {
 }
 
 /* ================= Σελίδα πελατών (ίδια για προβολή και εξαγωγή) ================= */
-const SITE_CSS = `:root{--bg:#101214;--panel:#191d20;--line:#30383d;--text:#f3f3ef;--muted:#aab2b5;--accent:#e5a33b;--max:1180px}
+const SITE_CSS = `.gxb .gxg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}.gxb .gxc{grid-column:span var(--w,12);min-width:0}.gxb .gxc img{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 12px}.gxb .gxl{margin:0 0 .5em;white-space:pre-line;line-height:1.45;overflow-wrap:anywhere}.gxb .gxl.s0{font-size:.85rem}.gxb .gxl.s1{font-size:1rem}.gxb .gxl.s2{font-size:1.25rem}.gxb .gxl.s3{font-size:1.6rem;line-height:1.2}.gxb .gxl.s4{font-size:2.2rem;line-height:1.1}.gxb .gxl.b{font-weight:800}.gxb .gxl.ac{text-align:center}.gxb .gxl.ar{text-align:right}@media(max-width:700px){.gxb .gxc{grid-column:1/-1}}
+:root{--bg:#101214;--panel:#191d20;--line:#30383d;--text:#f3f3ef;--muted:#aab2b5;--accent:#e5a33b;--max:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}a{color:inherit;text-decoration:none}
 .wrap{width:min(var(--max),calc(100% - 32px));margin:auto}
 .topbar{position:sticky;top:0;z-index:10;background:#101214ee;border-bottom:1px solid #ffffff12;backdrop-filter:blur(10px)}
@@ -531,6 +550,43 @@ const T = {
     conP: "Tell us what you need and we will get back to you. You can also send a photo of the space.", area: "Service area", areaDef: "By arrangement",
     hours: "Opening hours", privacy: "Privacy policy (in Greek)", afm: "VAT No", gemi: "GEMI", subject: "Quote request", zoom: "Enlarge", cmp: "Before and after comparison",
     before: "BEFORE", after: "AFTER", projN: "{n} projects", proj1: "{n} project", detail: "Detail", photo: "Photo", close: "Close", sw: "ΕΛ", swLang: "el" } };
+/* ——— Ενότητες σελίδας (7.0): σειρά, απόκρυψη και δικές σου ενότητες με διάταξη.
+   Αποθηκεύονται ΜΟΝΟ ρυθμίσεις και κείμενο — ποτέ κώδικας. Ό,τι δεν αναγνωρίζεται πετιέται. ——— */
+const BLOCK_KINDS = ["hero", "services", "projects", "reviews", "faq", "contact"];
+const BLOCK_W = { "1/4": 3, "1/3": 4, "1/2": 6, "2/3": 8, "1": 12 };
+const BLOCK_LAYOUTS = { one: ["1"], two: ["1/2", "1/2"], pt: ["1/2", "1/2"], three: ["1/3", "1/3", "1/3"] };
+function blockId(x) { return String(x ?? "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24); }
+function normLine(l) {
+  l = l && typeof l === "object" ? l : {}; const sz = Math.round(Number(l.s));
+  return { t: String(l.t ?? "").slice(0, 2000), t_en: String(l.t_en ?? "").slice(0, 2000), s: sz >= 0 && sz <= 4 ? sz : 1, b: l.b === true,
+    a: ["l", "c", "r"].includes(l.a) ? l.a : "l", c: /^#[0-9a-f]{6}$/i.test(String(l.c || "")) ? String(l.c).toLowerCase() : "" };
+}
+function normCell(c, dw) {
+  c = c && typeof c === "object" ? c : {};
+  return { w: Object.prototype.hasOwnProperty.call(BLOCK_W, c.w) ? c.w : dw, img: /^[A-Za-z0-9_.-]{1,64}$/.test(String(c.img || "")) ? String(c.img) : null,
+    lines: (Array.isArray(c.lines) ? c.lines : []).slice(0, 40).map(normLine) };
+}
+function normBlocks(st) {
+  const out = [], seen = new Set(), ids = new Set(), src = Array.isArray(st && st.blocks) ? st.blocks : [];
+  const freeId = (x, k) => { let id = blockId(x) || k, n = 2; while (ids.has(id)) id = (blockId(x) || k).slice(0, 20) + "-" + n++; ids.add(id); return id; };
+  for (const b of src.slice(0, 80)) {
+    if (!b || typeof b !== "object") continue;
+    if (BLOCK_KINDS.includes(b.k)) { if (seen.has(b.k)) continue; seen.add(b.k); out.push({ id: freeId(b.id, b.k), k: b.k, off: b.off === true }); }
+    else if (b.k === "custom") {
+      const layout = Object.prototype.hasOwnProperty.call(BLOCK_LAYOUTS, b.layout) ? b.layout : "one", def = BLOCK_LAYOUTS[layout];
+      const cs = Array.isArray(b.cells) ? b.cells : [];
+      out.push({ id: freeId(b.id, "e"), k: "custom", layout, off: b.off === true, cells: def.map((dw, i) => normCell(cs[i], dw)) });
+    }
+  }
+  // Ό,τι λείπει (π.χ. παλιά σελίδα χωρίς ενότητες) μπαίνει στη φυσική του θέση: ίδια εμφάνιση με πριν.
+  BLOCK_KINDS.forEach((k, i) => {
+    if (seen.has(k)) return;
+    let at = 0; for (let j = 0; j < out.length; j++) { const q = BLOCK_KINDS.indexOf(out[j].k); if (q >= 0 && q < i) at = j + 1; }
+    out.splice(at, 0, { id: freeId(k, k), k, off: false });
+  });
+  return out;
+}
+
 function siteHTML(url, mode, lang = "el") {
   const st = S.settings, c = st.company || {}, en = lang === "en" && st.features.en, L = T[en ? "en" : "el"];
   const tx = k => (en && (st.en[k] || "").trim()) ? st.en[k] : (st[k] || "");
@@ -538,10 +594,11 @@ function siteHTML(url, mode, lang = "el") {
   const catTx = cat => { const i = (st.services || []).indexOf(cat); return i >= 0 ? svcEn(cat, i) : cat; };
   const cta = tx("cta") || L.cta;
   const tel = cleanPhone(st.phone), chat = intlDigits(st.chat || st.phone), mail = cleanEmail(st.email);
-  const callBtn = tel ? `<a class="btn p" href="tel:${esc(tel)}">${L.call}</a>` : "";
-  const viber = chat ? `<a class="btn" href="viber://chat?number=%2B${esc(chat)}">Viber</a>` : "";
-  const wa = chat ? `<a class="btn" href="https://wa.me/${esc(chat)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : "";
-  const mailBtn = mail ? `<a class="btn" href="mailto:${esc(mail)}?subject=${encodeURIComponent(L.subject)}">✉ Email</a>` : "";
+  const lbl = (k, d) => { const v = String(tx(k) || "").trim(); return v ? esc(v) : d; };
+  const callBtn = tel ? `<a class="btn p" href="tel:${esc(tel)}">${lbl("callLbl", L.call)}</a>` : "";
+  const viber = chat ? `<a class="btn" href="viber://chat?number=%2B${esc(chat)}">${lbl("viberLbl", "Viber")}</a>` : "";
+  const wa = chat ? `<a class="btn" href="https://wa.me/${esc(chat)}" target="_blank" rel="noopener noreferrer">${lbl("waLbl", "WhatsApp")}</a>` : "";
+  const mailBtn = mail ? `<a class="btn" href="mailto:${esc(mail)}?subject=${encodeURIComponent(L.subject)}">${lbl("mailLbl", "✉ Email")}</a>` : "";
   const logo = st.logo && url(st.logo) ? `<img src="${esc(url(st.logo))}" alt="">` : `<span>${esc((st.name || "?").trim().charAt(0).toUpperCase())}</span>`;
   const badgeList = (en && (st.en.badges || []).length) ? st.en.badges : (st.badges || []);
   const badges = badgeList.length ? `<div class="badges">${badgeList.map(b => `<span>${esc(b)}</span>`).join("")}</div>` : "";
@@ -609,14 +666,28 @@ function siteHTML(url, mode, lang = "el") {
   const ogTitle = (tx("ogTitle") || "").trim() || (st.name + (tx("subtitle") ? " | " + tx("subtitle") : ""));
   const ogDesc = ((tx("ogDesc") || "").trim() || tx("intro")).slice(0, 200);
   const og = mode === "export" && base ? `<meta property="og:type" content="website"><meta property="og:url" content="${esc(base + "/" + (en ? "en.html" : ""))}"><meta property="og:site_name" content="${esc(st.name)}"><meta property="og:title" content="${esc(ogTitle)}"><meta property="og:description" content="${esc(ogDesc)}"><meta property="og:locale" content="${en ? "en_US" : "el_GR"}">${ogPic ? `<meta property="og:image" content="${esc(base + "/" + url(ogPic))}"><meta property="og:image:alt" content="${esc(st.name)}"><meta name="twitter:card" content="summary_large_image">` : ""}` : "";
+  const customHTML = b => {
+    let any = false;
+    const cells = b.cells.map(c => {
+      const img = c.img && url(c.img) ? `<img src="${esc(url(c.img))}" alt="" loading="lazy">` : "";
+      const ln = c.lines.map(l => { const t = (en && l.t_en.trim()) ? l.t_en : l.t; if (!t.trim()) return "";
+        return `<p class="gxl s${l.s}${l.b ? " b" : ""}${l.a !== "l" ? " a" + l.a : ""}"${l.c ? ` style="color:${l.c}"` : ""}>${esc(t)}</p>`; }).join("");
+      if (img || ln) any = true;
+      return `<div class="gxc" style="--w:${BLOCK_W[c.w]}">${img}${ln}</div>`; }).join("");
+    return any ? `<section class="gxb ly-${b.layout}" id="e-${esc(b.id)}"><div class="wrap"><div class="gxg">${cells}</div></div></section>` : "";
+  };
+  const builtIn = {
+    hero: () => `<section class="hero"${heroBg}><div class="wrap"><div class="in"><div class="eyebrow">${esc(tx("eyebrow"))}</div><h1>${esc(tx("title"))}</h1><p>${esc(tx("intro"))}</p><div class="acts"><a class="btn big glow" href="#epikoinonia">${esc(cta)} →</a>${callBtn}${viber}</div>${badges}</div></div></section>`,
+    services: () => services ? `<section id="ergasies"><div class="wrap"><div class="head"><div class="eyebrow">${L.whatEy}</div><h2>${L.whatH}</h2></div><div class="cats">${services}</div>${subsHtml}</div></section>` : "",
+    projects: () => projects ? `<section class="projects" id="erga"><div class="wrap"><div class="head"><div class="eyebrow">${L.worksEy}</div><h2>${L.worksH}</h2></div><div class="tiles one">${tiles}</div>${shown.length > 1 ? `<button type="button" class="btn allp" data-cat="*" data-h="${esc(L.worksH)}">${L.worksAll.replace("{n}", shown.length)} ›</button>` : ""}<div class="arx" hidden>${projects}</div></div></section>` : "",
+    reviews: () => revs ? `<section id="kritikes"><div class="wrap"><div class="head"><div class="eyebrow">${L.revEy}</div><h2>${L.revH}</h2></div><div class="revs">${revs}</div><p class="revnote">${L.revNote}</p></div></section>` : "",
+    faq: () => faqs ? `<section id="erotiseis" class="faqs"><div class="wrap"><div class="head"><div class="eyebrow">${L.faqEy}</div><h2>${L.faqH}</h2></div>${faqs}</div></section>` : "",
+    contact: () => `<section id="epikoinonia"><div class="wrap"><div class="head"><div class="eyebrow">${lbl("conEy", L.conEy)}</div><h2>${lbl("conH", L.conH)}</h2></div><div class="contact"><div class="box"><h3>${lbl("conBox", esc(cta))}</h3><p>${lbl("conP", L.conP)}</p><div class="acts">${callBtn}${viber}${wa}${mailBtn}</div>${social ? `<div class="acts">${social}</div>` : ""}</div><div class="box"><h3>${L.area}</h3><p>${esc(tx("area") || L.areaDef)}</p>${tx("hours") ? `<h3>${L.hours}</h3><p>${esc(tx("hours"))}</p>` : ""}</div></div></div></section>`,
+  };
+  const pageBody = normBlocks(st).filter(b => !b.off).map(b => b.k === "custom" ? customHTML(b) : builtIn[b.k]()).join("\n");
   return `<!doctype html><html lang="${en ? "en" : "el"}"${autoEn}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${csp}<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="${esc(tx("intro").slice(0, 160))}"><meta name="generator" content="Βιτρίνα GlenApps ${APP_VERSION}">${og}${alt}<title>${esc(st.name)}${tx("subtitle") ? " | " + esc(tx("subtitle")) : ""}</title>${css}<style>:root{--accent:${cleanColor(st.accent)}}</style></head><body class="${st.theme === "light" ? "light" : ""}">
 <header class="topbar"><div class="wrap"><a class="brand" href="#"><div class="mark${st.logo && url(st.logo) ? " img" : ""}">${logo}</div><div><b>${esc(st.name)}</b><small>${esc(tx("subtitle"))}</small></div></a><nav class="nav"><a href="#ergasies">${L.nav[0]}</a><a href="#erga">${L.nav[1]}</a><a href="#epikoinonia">${L.nav[2]}</a></nav><div class="tr">${langSw}${topBtn}</div></div></header>
-<main><section class="hero"${heroBg}><div class="wrap"><div class="in"><div class="eyebrow">${esc(tx("eyebrow"))}</div><h1>${esc(tx("title"))}</h1><p>${esc(tx("intro"))}</p><div class="acts"><a class="btn big glow" href="#epikoinonia">${esc(cta)} →</a>${callBtn}${viber}</div>${badges}</div></div></section>
-${services ? `<section id="ergasies"><div class="wrap"><div class="head"><div class="eyebrow">${L.whatEy}</div><h2>${L.whatH}</h2></div><div class="cats">${services}</div>${subsHtml}</div></section>` : ""}
-${projects ? `<section class="projects" id="erga"><div class="wrap"><div class="head"><div class="eyebrow">${L.worksEy}</div><h2>${L.worksH}</h2></div><div class="tiles one">${tiles}</div>${shown.length > 1 ? `<button type="button" class="btn allp" data-cat="*" data-h="${esc(L.worksH)}">${L.worksAll.replace("{n}", shown.length)} ›</button>` : ""}<div class="arx" hidden>${projects}</div></div></section>` : ""}
-${revs ? `<section id="kritikes"><div class="wrap"><div class="head"><div class="eyebrow">${L.revEy}</div><h2>${L.revH}</h2></div><div class="revs">${revs}</div><p class="revnote">${L.revNote}</p></div></section>` : ""}
-${faqs ? `<section id="erotiseis" class="faqs"><div class="wrap"><div class="head"><div class="eyebrow">${L.faqEy}</div><h2>${L.faqH}</h2></div>${faqs}</div></section>` : ""}
-<section id="epikoinonia"><div class="wrap"><div class="head"><div class="eyebrow">${L.conEy}</div><h2>${L.conH}</h2></div><div class="contact"><div class="box"><h3>${esc(cta)}</h3><p>${L.conP}</p><div class="acts">${callBtn}${viber}${wa}${mailBtn}</div>${social ? `<div class="acts">${social}</div>` : ""}</div><div class="box"><h3>${L.area}</h3><p>${esc(tx("area") || L.areaDef)}</p>${tx("hours") ? `<h3>${L.hours}</h3><p>${esc(tx("hours"))}</p>` : ""}</div></div></div></section></main>
+<main>${pageBody}</main>
 <footer><div class="wrap">© <span id="yr"></span> ${esc(st.name)}${legalLine ? "<br>" + legalLine : ""}<br><a href="${privacyHref}">${L.privacy}</a></div></footer>
 <div class="md" id="md" role="dialog" aria-modal="true"><div class="mdin"><button type="button" class="mdx" id="mdx" aria-label="${L.close}">×</button><div id="mdc"></div></div></div>${offers.length ? `<div class="offs-src" hidden><div class="offs">${offCards}</div><p class="offvat">${L.offVat}</p></div>` : ""}
 <div class="lb" id="lb" role="dialog" aria-label="${L.photo}"><button id="lbx" aria-label="${L.close}">×</button><button id="lbp" class="lbn" aria-label="‹">‹</button><button id="lbn" class="lbn" aria-label="›">›</button><img id="lbimg" alt="${L.photo}"></div>${js}</body></html>`;
@@ -648,7 +719,7 @@ async function refreshPreview() {
 }
 
 /* ================= Επεξεργασία ================= */
-const FIELDS = { "s-name": "name", "s-subtitle": "subtitle", "s-eyebrow": "eyebrow", "s-title": "title", "s-intro": "intro", "s-cta": "cta", "s-accent": "accent", "s-phone": "phone", "s-chat": "chat", "s-email": "email", "s-area": "area", "s-hours": "hours", "s-fb": "fb", "s-ig": "ig", "s-siteUrl": "siteUrl", "s-ogTitle": "ogTitle", "s-ogDesc": "ogDesc" };
+const FIELDS = { "s-conEy": "conEy", "s-conH": "conH", "s-conBox": "conBox", "s-conP": "conP", "s-callLbl": "callLbl", "s-viberLbl": "viberLbl", "s-waLbl": "waLbl", "s-mailLbl": "mailLbl", "s-name": "name", "s-subtitle": "subtitle", "s-eyebrow": "eyebrow", "s-title": "title", "s-intro": "intro", "s-cta": "cta", "s-accent": "accent", "s-phone": "phone", "s-chat": "chat", "s-email": "email", "s-area": "area", "s-hours": "hours", "s-fb": "fb", "s-ig": "ig", "s-siteUrl": "siteUrl", "s-ogTitle": "ogTitle", "s-ogDesc": "ogDesc" };
 const CFIELDS = { "c-legal": "legal", "c-afm": "afm", "c-gemi": "gemi", "c-addr": "addr" };
 function fillSettings() {
   for (const [id, k] of Object.entries(FIELDS)) $(id).value = S.settings[k] || "";
@@ -719,7 +790,7 @@ $("s-logo-del").onclick = async () => { S.settings.logo = null; changed(); await
 $("s-name").addEventListener("input", renderLogo);
 
 /* Επιπλέον λειτουργίες */
-const EN_KEYS = ["subtitle", "eyebrow", "title", "intro", "cta", "area", "hours", "ogTitle", "ogDesc"];
+const EN_KEYS = ["subtitle", "eyebrow", "title", "intro", "cta", "area", "hours", "ogTitle", "ogDesc", "conEy", "conH", "conBox", "conP", "callLbl", "viberLbl", "waLbl", "mailLbl"];
 function applyFeatures() {
   const F = S.settings.features;
   document.querySelector('.sec[data-sec="reviews"]').hidden = !F.reviews;
